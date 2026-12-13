@@ -15,6 +15,8 @@ import java.util.NoSuchElementException;
 //   peek, height, toArray, isValidHeap, display (lecture 1, Binary Heap)
 //   insert, siftUp, parent, growIfFull (lectures 2 and 3, Inserting into a Heap)
 //   the constructor MaxHeap(int[] keys) (lecture 4, Generating a Heap)
+// New in m32, Deletion and Sorting in Heaps:
+//   deleteMax, siftDown, lchild, rchild (lectures 5 and 6, Deleting from Heap)
 public final class MaxHeap {
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -137,6 +139,29 @@ public final class MaxHeap {
         siftUp(size);
     }
 
+    // Lectures 5 and 6 (Deleting from Heap). Removes the biggest key (root) and returns it.
+    // Only the root can be deleted from a heap; removing any other key is not a heap operation.
+    // The lecture's steps: keep root's key in a variable, move the last key heap[size] to root, and size goes down
+    // by 1, so the tree stays complete. Then siftDown(1) moves that key down to its place.
+    // Like the lecture, also write the deleted key into the freed slot (the old heap[size]). That slot is outside
+    // heap[1..size], so the heap does not change, but heap sort (lectures 7 and 8) uses it: after n deletes,
+    // heap[1..n] holds the keys in ascending order.
+    // Deleting the only key leaves size 0; siftDown(1) then moves nothing, so no special case is needed.
+    // Empty heap throws NoSuchElementException("heap is empty"), the same as peek.
+    // Time: at most one move per level, O(log n).
+    // Variables: int max (the lecture's x).
+    public int deleteMax() {
+        if (isEmpty()) {
+            throw new NoSuchElementException("heap is empty");
+        }
+        int max = heap[1];
+        heap[1] = heap[size];
+        heap[size] = max;
+        size--;
+        siftDown(1);
+        return max;
+    }
+
     // Lectures 2 and 3. The lecture's Insert loop: the key at index moves up while it is bigger than its parent.
     // Do it the lecture's way, not with swaps: keep the key in a variable, move each smaller parent down one level
     // into the hole, and write the key once at the end. One assignment per level instead of three.
@@ -153,9 +178,48 @@ public final class MaxHeap {
         heap[i] = key;
     }
 
+    // Lectures 5 and 6. The lecture's Delete loop: the key at index moves down while a child is bigger than it.
+    // At each level pick the bigger child: lchild(i), or rchild(i) if it exists and is strictly bigger
+    // (on a tie the lchild wins). If that child is bigger than the key, move the child up one level into the hole
+    // and go down to the child's place; otherwise stop. Also stop when i has no lchild (lchild(i) > size): i is a leaf.
+    // The lecture swaps here. Use the hole way, like siftUp: keep the key in a variable and write it once at the end.
+    // Same result, one assignment per level instead of three.
+    // Strict >, so a key equal to its bigger child stays where it is.
+    // Heapify (lectures 9 and 10) will call this for every key that has a child, from size / 2 down to 1.
+    // Callers pass an index between 1 and size (or 1 on an empty heap, where nothing moves), so no check here.
+    // Variables: int key, int i (the lecture's i), starts at index, int child (the lecture's j).
+    private void siftDown(int index) {
+        int key = heap[index];
+        int i = index;
+        int child = lchild(i);
+        while (child <= size) {
+            if (child + 1 <= size && heap[rchild(i)] > heap[child]) {
+                child++;
+            }
+            if (key < heap[child]) {
+                heap[i] = heap[child];
+                i = child;
+                child = lchild(i);
+            } else {
+                break;
+            }
+        }
+        heap[i] = key;
+    }
+
     // index of i's parent (the m28 formula). Integer division, so parent(2) and parent(3) are both 1.
     private static int parent(int i) {
         return i / 2;
+    }
+
+    // index of i's lchild (the m28 formula 2i)
+    private static int lchild(int i) {
+        return i * 2;
+    }
+
+    // index of i's rchild (the m28 formula 2i + 1)
+    private static int rchild(int i) {
+        return i * 2 + 1;
     }
 
     // Lectures 2 and 3. If there is no free place (size == heap.length - 1, because index 0 is unused),

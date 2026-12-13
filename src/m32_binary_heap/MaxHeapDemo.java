@@ -13,6 +13,10 @@ public class MaxHeapDemo {
         demoPeek();
         demoLargeHeaps();
         demoRandomCheck();
+        demoDeleteSteps();
+        demoDeleteAll();
+        demoDeleteLarge();
+        demoDeleteRandomCheck();
     }
 
     // Lectures 2 and 3. Starts with new MaxHeap() and inserts 30, 20, 15, 5, 10, 12, 6, 40, 35, 15, 1 in that order.
@@ -216,6 +220,149 @@ public class MaxHeapDemo {
         Arrays.sort(heapKeys);
         Arrays.sort(sortedKeys);
         return Arrays.equals(heapKeys, sortedKeys);
+    }
+
+    // Lectures 5 and 6. Builds new MaxHeap(new int[]{50, 30, 20, 15, 10, 8, 16}) (already a max heap, so nothing
+    // moves) and prints "heap = [50, 30, 20, 15, 10, 8, 16]". Then calls deleteMax until the heap is empty.
+    // After each call print the returned key and the heap. Expected:
+    //   deleteMax() = 50, heap = [30, 16, 20, 15, 10, 8]
+    //   deleteMax() = 30, heap = [20, 16, 8, 15, 10]
+    //   deleteMax() = 20, heap = [16, 15, 8, 10]
+    //   deleteMax() = 16, heap = [15, 10, 8]
+    //   deleteMax() = 15, heap = [10, 8]
+    //   deleteMax() = 10, heap = [8]
+    //   deleteMax() = 8, heap = []
+    // First delete: 16 (the last key) goes to root. Its children are 30 and 20; 30 is the bigger one and bigger
+    // than 16, so 30 moves up. At index 2 the children are 15 and 10; 15 is not bigger than 16, so 16 stops there.
+    // The keys come out in descending order: that is the idea behind heap sort (lectures 7 and 8).
+    // Then call deleteMax on the empty heap and catch the exception here in the demo:
+    //   "deleteMax on empty heap: NoSuchElementException: heap is empty"
+    // then an empty line
+    private static void demoDeleteSteps() {
+        MaxHeap heap = new MaxHeap(new int[]{50, 30, 20, 15, 10, 8, 16});
+        System.out.println("heap = " + Arrays.toString(heap.toArray()));
+        while (!heap.isEmpty()) {
+            int max = heap.deleteMax();
+            System.out.println("deleteMax() = " + max + ", heap = " + Arrays.toString(heap.toArray()));
+        }
+        try {
+            heap.deleteMax();
+        } catch (NoSuchElementException e) {
+            System.out.println("deleteMax on empty heap: NoSuchElementException: " + e.getMessage());
+        }
+        System.out.println();
+    }
+
+    // Lectures 5 and 6. Calls showDeleteAll for each array (expected "deleted" line below each one):
+    // 1. {10, 20, 30, 25, 5, 40, 35}: deleted = [40, 35, 30, 25, 20, 10, 5]
+    // 2. {5, 5, 5}: duplicates, deleted = [5, 5, 5]
+    // 3. {0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE}: deleted = [2147483647, 5, 0, -5, -10, -2147483648]
+    // 4. {7}: deleted = [7]
+    // 5. {}: deleted = []
+    // For every array the other three lines print true.
+    private static void demoDeleteAll() {
+        showDeleteAll(new int[]{10, 20, 30, 25, 5, 40, 35});
+        showDeleteAll(new int[]{5, 5, 5});
+        showDeleteAll(new int[]{0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE});
+        showDeleteAll(new int[]{7});
+        showDeleteAll(new int[]{});
+    }
+
+    // prints "keys = [...]" and builds new MaxHeap(keys). Then calls deleteMax n times (n = size() before the loop),
+    // keeping the returned keys in an int[] deleted, in order, and checking isValidHeap after every delete.
+    // Then prints on separate lines:
+    //   "deleted = [...]"
+    //   "same as keys sorted descending = true" (compare with a sorted copy of keys, read from the end)
+    //   "valid after every delete = true"
+    //   "isEmpty = true"
+    // then an empty line
+    private static void showDeleteAll(int[] keys) {
+        System.out.println("keys = " + Arrays.toString(keys));
+        MaxHeap heap = new MaxHeap(keys);
+        int n = heap.size();
+        int[] deleted = new int[n];
+        boolean validAfterEvery = true;
+        for (int i = 0; i < n; i++) {
+            deleted[i] = heap.deleteMax();
+            if (!heap.isValidHeap()) {
+                validAfterEvery = false;
+            }
+        }
+        int[] sorted = keys.clone();
+        Arrays.sort(sorted);
+        boolean sameAsDescending = true;
+        for (int i = 0; i < n; i++) {
+            if (deleted[i] != sorted[n - 1 - i]) {
+                sameAsDescending = false;
+            }
+        }
+        System.out.println("deleted = " + Arrays.toString(deleted));
+        System.out.println("same as keys sorted descending = " + sameAsDescending);
+        System.out.println("valid after every delete = " + validAfterEvery);
+        System.out.println("isEmpty = " + heap.isEmpty());
+        System.out.println();
+    }
+
+    // Lectures 5 and 6. Builds new MaxHeap(shuffledRange(1_000_000, 34)), then calls deleteMax 1,000,000 times.
+    // Do not print the keys. Check that delete number i (counting from 0) returns 1000000 - i, then print:
+    //   "1000000 deletes: order 1000000 down to 1 = true, isEmpty = true"
+    // then an empty line
+    private static void demoDeleteLarge() {
+        int n = 1_000_000;
+        MaxHeap heap = new MaxHeap(shuffledRange(n, 34));
+        boolean inOrder = true;
+        for (int i = 0; i < n; i++) {
+            if (heap.deleteMax() != n - i) {
+                inOrder = false;
+            }
+        }
+        System.out.println(n + " deletes: order " + n + " down to 1 = " + inOrder + ", isEmpty = " + heap.isEmpty());
+        System.out.println();
+    }
+
+    // Lectures 5 and 6. 2000 random rounds of insert and deleteMax mixed, all from one new Random(35),
+    // each checked by insertDeleteRoundPasses. Print "2000 random rounds of insert and deleteMax: 0 failures".
+    private static void demoDeleteRandomCheck() {
+        Random random = new Random(35);
+        int failures = 0;
+        for (int round = 0; round < 2000; round++) {
+            if (!insertDeleteRoundPasses(random)) {
+                failures++;
+            }
+        }
+        System.out.println("2000 random rounds of insert and deleteMax: " + failures + " failures");
+    }
+
+    // One round: new MaxHeap() and a java.util.PriorityQueue<Integer> made with Collections.reverseOrder(),
+    // then 100 steps. Each step: if random.nextInt(3) == 0, delete: when the queue is empty, deleteMax must throw
+    // NoSuchElementException; otherwise deleteMax must return the same key as queue.poll(). Else insert
+    // random.nextInt(101) - 50 (-50 to 50) into both. After every step isValidHeap must be true and size() must
+    // equal queue.size(). Returns false at the first check that fails.
+    private static boolean insertDeleteRoundPasses(Random random) {
+        MaxHeap heap = new MaxHeap();
+        PriorityQueue<Integer> queue = new PriorityQueue<>(Collections.reverseOrder());
+        for (int step = 0; step < 100; step++) {
+            if (random.nextInt(3) == 0) {
+                if (queue.isEmpty()) {
+                    try {
+                        heap.deleteMax();
+                        return false;
+                    } catch (NoSuchElementException e) {
+                        // expected: deleteMax on an empty heap must throw
+                    }
+                } else if (heap.deleteMax() != queue.poll()) {
+                    return false;
+                }
+            } else {
+                int key = random.nextInt(101) - 50;
+                heap.insert(key);
+                queue.add(key);
+            }
+            if (!heap.isValidHeap() || heap.size() != queue.size()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // From m31 (copied). Returns {1, 2, ..., n}; n = 0 gives {}
