@@ -17,6 +17,9 @@ public class MaxHeapDemo {
         demoDeleteAll();
         demoDeleteLarge();
         demoDeleteRandomCheck();
+        demoHeapSort();
+        demoHeapSortLarge();
+        demoHeapSortRandomCheck();
     }
 
     // Lectures 2 and 3. Starts with new MaxHeap() and inserts 30, 20, 15, 5, 10, 12, 6, 40, 35, 15, 1 in that order.
@@ -389,5 +392,89 @@ public class MaxHeapDemo {
             values[j] = temp;
         }
         return values;
+    }
+
+    // Lectures 7 and 8. Calls showHeapSort for each array (expected "sorted" line below each one):
+    // 1. {10, 20, 15, 30, 40}: sorted = [10, 15, 20, 30, 40]
+    // 2. {50, 30, 20, 15, 10, 8, 16}: sorted = [8, 10, 15, 16, 20, 30, 50]
+    // 3. {5, 5, 5}: duplicates, sorted = [5, 5, 5]
+    // 4. {0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE}: sorted = [-2147483648, -10, -5, 0, 5, 2147483647]
+    // 5. {1, 2, 3, 4, 5}: already sorted, sorted = [1, 2, 3, 4, 5]
+    // 6. {5, 4, 3, 2, 1}: reverse sorted, sorted = [1, 2, 3, 4, 5]
+    // 7. {7}: sorted = [7]
+    // 8. {}: sorted = []
+    // For every array the "same as Arrays.sort" line prints true.
+    // Then call MaxHeap.heapSort(null) and catch the exception here in the demo:
+    //   "heapSort(null): NullPointerException: keys must not be null"
+    // then an empty line
+    private static void demoHeapSort() {
+        showHeapSort(new int[]{10, 20, 15, 30, 40});
+        showHeapSort(new int[]{50, 30, 20, 15, 10, 8, 16});
+        showHeapSort(new int[]{5, 5, 5});
+        showHeapSort(new int[]{0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE});
+        showHeapSort(new int[]{1, 2, 3, 4, 5});
+        showHeapSort(new int[]{5, 4, 3, 2, 1});
+        showHeapSort(new int[]{7});
+        showHeapSort(new int[]{});
+        try {
+            MaxHeap.heapSort(null);
+        } catch (NullPointerException e) {
+            System.out.println("heapSort(null): NullPointerException: " + e.getMessage());
+        }
+        System.out.println();
+    }
+
+    // prints "keys = [...]", keeps a copy sorted with Arrays.sort, calls MaxHeap.heapSort(keys), then prints:
+    //   "sorted = [...]"
+    //   "same as Arrays.sort = true"
+    // then an empty line
+    private static void showHeapSort(int[] keys) {
+        System.out.println("keys = " + Arrays.toString(keys));
+        int[] expected = keys.clone();
+        Arrays.sort(expected);
+        MaxHeap.heapSort(keys);
+        System.out.println("sorted = " + Arrays.toString(keys));
+        System.out.println("same as Arrays.sort = " + Arrays.equals(keys, expected));
+        System.out.println();
+    }
+
+    // Lectures 7 and 8. Sorts shuffledRange(1_000_000, 36) with MaxHeap.heapSort. Do not print the keys.
+    // Check that keys[i] == i + 1 for every i, then print:
+    //   "heapSort of 1000000 shuffled keys: 1 to 1000000 in order = true"
+    // then an empty line
+    private static void demoHeapSortLarge() {
+        int n = 1_000_000;
+        int[] keys = shuffledRange(n, 36);
+        MaxHeap.heapSort(keys);
+        boolean inOrder = true;
+        for (int i = 0; i < n; i++) {
+            if (keys[i] != i + 1) {
+                inOrder = false;
+            }
+        }
+        System.out.println("heapSort of " + n + " shuffled keys: 1 to " + n + " in order = " + inOrder);
+        System.out.println();
+    }
+
+    // Lectures 7 and 8. 2000 random arrays from one new Random(37). Each array has length random.nextInt(50)
+    // (so 0 to 49, empty included) and keys random.nextInt(201) - 100 (so -100 to 100, many duplicates).
+    // Sort a copy with Arrays.sort and the array with MaxHeap.heapSort, compare with Arrays.equals.
+    // Print "2000 random arrays: heapSort matches Arrays.sort, 0 failures"
+    private static void demoHeapSortRandomCheck() {
+        Random random = new Random(37);
+        int failures = 0;
+        for (int round = 0; round < 2000; round++) {
+            int[] keys = new int[random.nextInt(50)];
+            for (int i = 0; i < keys.length; i++) {
+                keys[i] = random.nextInt(201) - 100;
+            }
+            int[] expected = keys.clone();
+            Arrays.sort(expected);
+            MaxHeap.heapSort(keys);
+            if (!Arrays.equals(keys, expected)) {
+                failures++;
+            }
+        }
+        System.out.println("2000 random arrays: heapSort matches Arrays.sort, " + failures + " failures");
     }
 }

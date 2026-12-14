@@ -17,6 +17,7 @@ import java.util.NoSuchElementException;
 //   the constructor MaxHeap(int[] keys) (lecture 4, Generating a Heap)
 // New in m32, Deletion and Sorting in Heaps:
 //   deleteMax, siftDown, lchild, rchild (lectures 5 and 6, Deleting from Heap)
+//   heapSort (lectures 7 and 8, Heap Sort)
 public final class MaxHeap {
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -160,6 +161,32 @@ public final class MaxHeap {
         size--;
         siftDown(1);
         return max;
+    }
+
+    // Lectures 7 and 8 (Heap Sort). Sorts keys in ascending order. The caller's array is changed.
+    // The lecture's two phases, both on one array:
+    //   1. create: build a max heap from all the keys (the constructor MaxHeap(int[] keys), lecture 4)
+    //   2. delete: call deleteMax n times. Each delete writes the removed key into the freed slot heap[size],
+    //      so the biggest key lands at heap[n], the next at heap[n-1], and so on. After n deletes
+    //      heap[1..n] is ascending.
+    // Then copy heap[1..n] back into keys[0..n-1] (System.arraycopy). Read the heap's private array directly:
+    // toArray() is empty after the deletes, because size is 0 then.
+    // Time: create O(n log n) + n deletes O(n log n) = O(n log n), for every input (best, average, worst).
+    // Extra space here is O(n), because the constructor copies keys. The lecture's version works inside the
+    // caller's array with O(1) extra space; the comparisons and moves are the same.
+    //
+    // Cases:
+    //   keys null throws NullPointerException("keys must not be null") (the constructor already does this)
+    //   {} and {x}: nothing to sort, keys stays the same (no special case needed)
+    //   duplicates, negatives, Integer.MIN_VALUE and Integer.MAX_VALUE are all kept
+    // Variables: MaxHeap maxHeap, int n (number of keys).
+    public static void heapSort(int[] keys) {
+        MaxHeap maxHeap = new MaxHeap(keys);
+        int n = maxHeap.size();
+        for (int i = 1; i <= n; i++) {
+            maxHeap.deleteMax();
+        }
+        System.arraycopy(maxHeap.heap, 1, keys, 0, n);
     }
 
     // Lectures 2 and 3. The lecture's Insert loop: the key at index moves up while it is bigger than its parent.
