@@ -18,6 +18,8 @@ import java.util.NoSuchElementException;
 // New in m32, Deletion and Sorting in Heaps:
 //   deleteMax, siftDown, lchild, rchild (lectures 5 and 6, Deleting from Heap)
 //   heapSort (lectures 7 and 8, Heap Sort)
+// New in m32, Heap Operations:
+//   heapify (lectures 9 and 10, Heapify)
 public final class MaxHeap {
     private static final int DEFAULT_CAPACITY = 10;
 
@@ -189,6 +191,39 @@ public final class MaxHeap {
         System.arraycopy(maxHeap.heap, 1, keys, 0, n);
     }
 
+    // Lectures 9 and 10 (Heapify). Builds a max heap from keys the lecture's faster way, and returns it.
+    // Copy all keys into heap[1..n] in the given order and set size = n, the same first step as the constructor.
+    // Then go the other direction: every leaf (index n/2 + 1 to n) is already a heap of one key, so start at the
+    // last key that has a child, i = n / 2, and go down to i = 1. siftDown(i) makes the subtree rooted at i a heap,
+    // because both its child subtrees are already heaps. After i = 1 the whole array is one max heap.
+    // Why O(n) and not O(n log n): about half the keys are leaves and never move, a quarter move at most 1 level,
+    // an eighth at most 2 levels, and so on. Only root can move (levels - 1) times. The constructor is the opposite:
+    // the many keys at the bottom are the ones that can move the most.
+    // The array can differ from the constructor's for the same keys (both are valid max heaps); the demo shows that.
+    // Write the body inside this class, so you can set the new heap's private heap and size fields directly.
+    // The caller's array is copied, never changed.
+    //
+    // Cases:
+    //   keys null throws NullPointerException("keys must not be null"), the same as the constructor
+    //   {} gives an empty heap with array length 1 (n / 2 is 0, so the loop does not run)
+    //   {x} gives a heap of one key (n / 2 is 0 again)
+    //   duplicates, negatives, Integer.MIN_VALUE and Integer.MAX_VALUE are all kept
+    // Variables: MaxHeap maxHeap (the new heap, start it with new MaxHeap()), int n = keys.length, int i.
+    public static MaxHeap heapify(int[] keys) {
+        if (keys == null) {
+            throw new NullPointerException("keys must not be null");
+        }
+        MaxHeap maxHeap = new MaxHeap();
+        int n = keys.length;
+        maxHeap.heap = new int[n + 1];
+        System.arraycopy(keys, 0, maxHeap.heap, 1, n);
+        maxHeap.size = n;
+        for (int i = n / 2; i >= 1; i--) {
+            maxHeap.siftDown(i);
+        }
+        return maxHeap;
+    }
+
     // Lectures 2 and 3. The lecture's Insert loop: the key at index moves up while it is bigger than its parent.
     // Do it the lecture's way, not with swaps: keep the key in a variable, move each smaller parent down one level
     // into the hole, and write the key once at the end. One assignment per level instead of three.
@@ -212,7 +247,7 @@ public final class MaxHeap {
     // The lecture swaps here. Use the hole way, like siftUp: keep the key in a variable and write it once at the end.
     // Same result, one assignment per level instead of three.
     // Strict >, so a key equal to its bigger child stays where it is.
-    // Heapify (lectures 9 and 10) will call this for every key that has a child, from size / 2 down to 1.
+    // heapify (lectures 9 and 10) calls this for every key that has a child, from size / 2 down to 1.
     // Callers pass an index between 1 and size (or 1 on an empty heap, where nothing moves), so no check here.
     // Variables: int key, int i (the lecture's i), starts at index, int child (the lecture's j).
     private void siftDown(int index) {

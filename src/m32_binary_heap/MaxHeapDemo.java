@@ -20,6 +20,9 @@ public class MaxHeapDemo {
         demoHeapSort();
         demoHeapSortLarge();
         demoHeapSortRandomCheck();
+        demoHeapify();
+        demoHeapifyLarge();
+        demoHeapifyRandomCheck();
     }
 
     // Lectures 2 and 3. Starts with new MaxHeap() and inserts 30, 20, 15, 5, 10, 12, 6, 40, 35, 15, 1 in that order.
@@ -459,7 +462,7 @@ public class MaxHeapDemo {
     // Lectures 7 and 8. 2000 random arrays from one new Random(37). Each array has length random.nextInt(50)
     // (so 0 to 49, empty included) and keys random.nextInt(201) - 100 (so -100 to 100, many duplicates).
     // Sort a copy with Arrays.sort and the array with MaxHeap.heapSort, compare with Arrays.equals.
-    // Print "2000 random arrays: heapSort matches Arrays.sort, 0 failures"
+    // Print "2000 random arrays: heapSort matches Arrays.sort, 0 failures", then an empty line
     private static void demoHeapSortRandomCheck() {
         Random random = new Random(37);
         int failures = 0;
@@ -476,5 +479,102 @@ public class MaxHeapDemo {
             }
         }
         System.out.println("2000 random arrays: heapSort matches Arrays.sort, " + failures + " failures");
+        System.out.println();
+    }
+
+    // Lectures 9 and 10. Calls showHeapify for each array (expected heapify and create lines below each one):
+    // 1. {10, 20, 15, 12, 40, 25, 18}: the lecture's example
+    //      heapify = [40, 20, 25, 12, 10, 15, 18]
+    //      create  = [40, 20, 25, 10, 12, 15, 18]
+    // 2. {5, 10, 30, 20, 35, 40, 15}
+    //      heapify = [40, 35, 30, 20, 10, 5, 15]
+    //      create  = [40, 30, 35, 5, 20, 10, 15]
+    // 3. {1, 2, 3, 4, 5}: heapify = [5, 4, 3, 1, 2], create = [5, 4, 2, 1, 3]
+    // 4. {5, 4, 3, 2, 1}: already a max heap, both = [5, 4, 3, 2, 1] (no key moves)
+    // 5. {5, 5, 5}: both = [5, 5, 5]
+    // 6. {0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE}: both = [2147483647, -5, 5, -10, -2147483648, 0]
+    // 7. {7}: both = [7]
+    // 8. {}: both = []
+    // For every array both isValidHeap lines print true, and "keys unchanged" prints true.
+    // Then call MaxHeap.heapify(null) and catch the exception here in the demo:
+    //   "heapify(null): NullPointerException: keys must not be null"
+    // then an empty line
+    private static void demoHeapify() {
+        showHeapify(new int[]{10, 20, 15, 12, 40, 25, 18});
+        showHeapify(new int[]{5, 10, 30, 20, 35, 40, 15});
+        showHeapify(new int[]{1, 2, 3, 4, 5});
+        showHeapify(new int[]{5, 4, 3, 2, 1});
+        showHeapify(new int[]{5, 5, 5});
+        showHeapify(new int[]{0, -5, 5, -10, Integer.MIN_VALUE, Integer.MAX_VALUE});
+        showHeapify(new int[]{7});
+        showHeapify(new int[]{});
+        try {
+            MaxHeap.heapify(null);
+        } catch (NullPointerException e) {
+            System.out.println("heapify(null): NullPointerException: " + e.getMessage());
+        }
+        System.out.println();
+    }
+
+    // prints "keys = [...]", then builds MaxHeap.heapify(keys) and new MaxHeap(keys) and prints:
+    //   "heapify = [...], isValidHeap = true"
+    //   "create  = [...], isValidHeap = true"
+    //   "keys unchanged = true" (compare keys with a clone taken before)
+    // then an empty line
+    private static void showHeapify(int[] keys) {
+        System.out.println("keys = " + Arrays.toString(keys));
+        int[] before = keys.clone();
+        MaxHeap heapified = MaxHeap.heapify(keys);
+        MaxHeap created = new MaxHeap(keys);
+        System.out.println("heapify = " + Arrays.toString(heapified.toArray())
+                + ", isValidHeap = " + heapified.isValidHeap());
+        System.out.println("create  = " + Arrays.toString(created.toArray())
+                + ", isValidHeap = " + created.isValidHeap());
+        System.out.println("keys unchanged = " + Arrays.equals(keys, before));
+        System.out.println();
+    }
+
+    // Lectures 9 and 10. heapify on rangeArray(1_000_000) (ascending, the worst order for a max heap: every key
+    // that has a child must move down) and on shuffledRange(1_000_000, 38). For each print one line:
+    //   "heapify of 1000000 ascending keys: size = 1000000, height = 20, peek = 1000000, isValidHeap = true"
+    //   "heapify of 1000000 shuffled keys: size = 1000000, height = 20, peek = 1000000, isValidHeap = true"
+    // then an empty line
+    private static void demoHeapifyLarge() {
+        int n = 1_000_000;
+        showHeapifyLarge("ascending", MaxHeap.heapify(rangeArray(n)));
+        showHeapifyLarge("shuffled", MaxHeap.heapify(shuffledRange(n, 38)));
+        System.out.println();
+    }
+
+    // prints one line for demoHeapifyLarge, like
+    //   "heapify of 1000000 ascending keys: size = 1000000, height = 20, peek = 1000000, isValidHeap = true"
+    private static void showHeapifyLarge(String label, MaxHeap heap) {
+        System.out.println("heapify of " + heap.size() + " " + label + " keys: size = " + heap.size()
+                + ", height = " + heap.height() + ", peek = " + heap.peek()
+                + ", isValidHeap = " + heap.isValidHeap());
+    }
+
+    // Lectures 9 and 10. 2000 random arrays from one new Random(39), same shape as demoHeapSortRandomCheck
+    // (length random.nextInt(50), keys random.nextInt(201) - 100). For each array, h = MaxHeap.heapify(keys):
+    // a failure is isValidHeap() false, or the sorted toArray() not equal to the sorted keys (a key lost or added).
+    // Print "2000 random arrays: heapify gives a valid heap with the same keys, 0 failures"
+    private static void demoHeapifyRandomCheck() {
+        Random random = new Random(39);
+        int failures = 0;
+        for (int round = 0; round < 2000; round++) {
+            int[] keys = new int[random.nextInt(50)];
+            for (int i = 0; i < keys.length; i++) {
+                keys[i] = random.nextInt(201) - 100;
+            }
+            MaxHeap heap = MaxHeap.heapify(keys);
+            int[] heapKeys = heap.toArray();
+            int[] expected = keys.clone();
+            Arrays.sort(heapKeys);
+            Arrays.sort(expected);
+            if (!heap.isValidHeap() || !Arrays.equals(heapKeys, expected)) {
+                failures++;
+            }
+        }
+        System.out.println("2000 random arrays: heapify gives a valid heap with the same keys, " + failures + " failures");
     }
 }
