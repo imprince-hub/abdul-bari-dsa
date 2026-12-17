@@ -1,0 +1,111 @@
+package m33_graphs;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// Lectures 5 and 6 (Representations of Graph / DiGraph): adjacency list, plus the compact list.
+// The lecture uses an array of linked lists: one list per vertex, holding its adjacent vertices.
+// Here: adjacency.get(v) is that list, for v = 1..n; adjacency.get(0) is an empty list that is never used.
+//   Undirected: addEdge(u, v) appends v to u's list and u to v's list, so the lists hold 2e entries.
+//   Directed:   addEdge(u, v) appends only v to u's list, so the lists hold e entries.
+// Space O(n + e). degree/outDegree is O(1) (list size), hasEdge is O(degree), inDegree is O(n + e).
+// Same rules as AdjacencyMatrixGraph (no self loop, no duplicate u -> v; a digraph may have u -> v and v -> u),
+// so both give the same graph.
+public final class AdjacencyListGraph implements Graph {
+    private final int vertexCount;
+    private final boolean directed;
+    private final List<List<Integer>> adjacency;   // adjacency.get(v), v = 1..n
+    private int edgeCount;                         // an undirected edge counts once, not twice
+
+    // Cases: vertexCount < 0 throws IllegalArgumentException("vertexCount must not be negative")
+    // Creates vertexCount + 1 empty lists (index 0 included, so get(v) works for v = 1..n).
+    public AdjacencyListGraph(int vertexCount, boolean directed) {
+        if (vertexCount < 0) {
+            throw new IllegalArgumentException("vertexCount must not be negative");
+        }
+        this.vertexCount = vertexCount;
+        this.directed = directed;
+        this.adjacency = new ArrayList<>();
+        for (int v = 0; v <= vertexCount; v++) {
+            adjacency.add(new ArrayList<>());
+        }
+    }
+
+    @Override
+    public int vertexCount() {
+        return vertexCount;
+    }
+
+    @Override
+    public boolean isDirected() {
+        return directed;
+    }
+
+    public int edgeCount() {
+        return edgeCount;
+    }
+
+    // Same cases and messages as AdjacencyMatrixGraph.addEdge:
+    //   u or v out of range: checkVertex throws
+    //   u == v throws IllegalArgumentException("self loop not allowed: " + u)
+    //   edge already there throws IllegalArgumentException("edge already exists: " + u + ", " + v)
+    public void addEdge(int u, int v) {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // Search u's list for v. Cases: u or v out of range: checkVertex throws
+    public boolean hasEdge(int u, int v) {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // Copy of v's list as an int[], in the order the edges were added.
+    @Override
+    public int[] neighbors(int v) {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // Undirected only: size of v's list. Same IllegalStateException message as AdjacencyMatrixGraph.degree.
+    public int degree(int v) {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // Directed only: how many lists contain v (the list only stores out-edges, so this walks all of them).
+    // Same IllegalStateException message as AdjacencyMatrixGraph.inDegree.
+    public int inDegree(int v) {
+        throw new UnsupportedOperationException("TODO: lecture 6");
+    }
+
+    // Directed only: size of v's list. Same IllegalStateException message as AdjacencyMatrixGraph.outDegree.
+    public int outDegree(int v) {
+        throw new UnsupportedOperationException("TODO: lecture 6");
+    }
+
+    // Prints one line per vertex 1..n, like:
+    //   1: 2 3
+    //   2: 1 4
+    //   5:
+    // (a vertex with no neighbours prints "5:" with nothing after it). 0 vertices prints "(no vertices)".
+    public void display() {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // Lecture 5, compact list: the whole adjacency list packed into one int array.
+    // Layout (index 0 never used, like the lecture's 1-based arrays):
+    //   compact[v] for v = 1..n   = index where v's neighbours start
+    //   compact[n + 1]            = compact.length (end marker, so v = n works like every other v)
+    //   compact[n + 2 ..]         = neighbours of 1, then neighbours of 2, ... in list order
+    // So v's neighbours are compact[compact[v]] .. compact[compact[v + 1] - 1].
+    // Length = n + 2 + (number of list entries): 2e undirected, e directed.
+    // Example, undirected, 3 vertices, edges (1,2) (1,3):  lists 1: 2 3, 2: 1, 3: 1
+    //   index:   0  1  2  3  4  5  6  7  8
+    //   value:   0  5  7  8  9  2  3  1  1
+    // Variables: int[] compact, int next (next free neighbour index, starts at n + 2), int v.
+    public int[] toCompactList() {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+
+    // throws IllegalArgumentException("vertex out of range: " + v) if v is not in 1..vertexCount
+    private void checkVertex(int v) {
+        throw new UnsupportedOperationException("TODO: lecture 5");
+    }
+}
