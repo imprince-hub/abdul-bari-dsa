@@ -58,9 +58,9 @@ public final class AdjacencyListGraph implements Graph {
         throw new UnsupportedOperationException("TODO: lecture 5");
     }
 
-    // Copy of v's list as an int[], in the order the edges were added.
+    // Copy of u's list as an int[], in the order the edges were added.
     @Override
-    public int[] neighbors(int v) {
+    public int[] neighbors(int u) {
         throw new UnsupportedOperationException("TODO: lecture 5");
     }
 

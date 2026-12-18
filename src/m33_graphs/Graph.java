@@ -8,9 +8,10 @@ public interface Graph {
 
     boolean isDirected();
 
-    // The vertices you can go to from v in one step (adjacent vertices; in a digraph, only the out-edges).
+    // The vertices you can go to from u in one step (adjacent vertices; in a digraph, only the out-edges).
+    // Named u, v like the lecture's BFS: u is the vertex being explored, v its adjacent vertices.
     // Matrix: in increasing vertex order. List: in the order the edges were added.
     // Returns a new array, so the caller can never change the graph through it.
-    // v outside 1..vertexCount() throws IllegalArgumentException("vertex out of range: " + v)
-    int[] neighbors(int v);
+    // u outside 1..vertexCount() throws IllegalArgumentException("vertex out of range: " + u)
+    int[] neighbors(int u);
 }

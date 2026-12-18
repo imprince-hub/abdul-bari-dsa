@@ -45,7 +45,19 @@ public final class AdjacencyMatrixGraph implements Graph {
     //   edge already there throws IllegalArgumentException("edge already exists: " + u + ", " + v)
     //     (undirected: addEdge(2, 1) after addEdge(1, 2) is the same edge, so it throws too)
     public void addEdge(int u, int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        checkVertex(u);
+        checkVertex(v);
+        if (u == v) {
+            throw new IllegalArgumentException("self loop not allowed: " + u);
+        }
+        if (matrix[u][v] == 1) {
+            throw new IllegalArgumentException("edge already exists: " + u + ", " + v);
+        }
+        matrix[u][v] = 1;
+        if (!directed) {
+            matrix[v][u] = 1;
+        }
+        edgeCount++;
     }
 
     // Cases: u or v out of range: checkVertex throws
@@ -53,11 +65,26 @@ public final class AdjacencyMatrixGraph implements Graph {
         throw new UnsupportedOperationException("TODO: lecture 5");
     }
 
-    // Scan row v, j = 1..n, collect every j with A[v][j] == 1. Increasing order comes free from the scan.
+    // Scan row u, v = 1..n, collect every v with A[u][v] == 1 (the lecture's BFS loop). Increasing order comes
+    // free from the scan.
     // Variables: int count (first pass, to size the array), int[] result, int k (next free index in result).
     @Override
-    public int[] neighbors(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+    public int[] neighbors(int u) {
+        checkVertex(u);
+        int count = 0;
+        for (int v = 1; v <= vertexCount; v++) {
+            if (matrix[u][v] == 1) {
+                count++;
+            }
+        }
+        int[] result = new int[count];
+        int k = 0;
+        for (int v = 1; v <= vertexCount; v++) {
+            if (matrix[u][v] == 1) {
+                result[k++] = v;
+            }
+        }
+        return result;
     }
 
     // Undirected only: row sum of v.
@@ -88,6 +115,8 @@ public final class AdjacencyMatrixGraph implements Graph {
 
     // throws IllegalArgumentException("vertex out of range: " + v) if v is not in 1..vertexCount
     private void checkVertex(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (v < 1 || v > vertexCount) {
+            throw new IllegalArgumentException("vertex out of range: " + v);
+        }
     }
 }
