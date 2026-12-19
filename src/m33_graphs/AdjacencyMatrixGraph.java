@@ -62,6 +62,8 @@ public final class AdjacencyMatrixGraph implements Graph {
 
     // Cases: u or v out of range: checkVertex throws
     public boolean hasEdge(int u, int v) {
+        checkVertex(u);
+        checkVertex(v);
         return matrix[u][v] == 1;
     }
 
@@ -90,19 +92,49 @@ public final class AdjacencyMatrixGraph implements Graph {
     // Undirected only: row sum of v.
     // Directed graph throws IllegalStateException("degree is for undirected graphs, use inDegree/outDegree")
     public int degree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (directed) {
+            throw new IllegalStateException("degree is for undirected graphs, use inDegree/outDegree");
+        }
+        checkVertex(v);
+        int count = 0;
+        for (int j = 1; j <= vertexCount; j++) {
+            if (matrix[v][j] == 1) {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Directed only: column sum of v.
     // Undirected graph throws IllegalStateException("inDegree is for directed graphs, use degree")
     public int inDegree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (!directed) {
+            throw new IllegalStateException("inDegree is for directed graphs, use degree");
+        }
+        checkVertex(v);
+        int count = 0;
+        for (int j = 1; j <= vertexCount; j++) {
+            if (matrix[j][v] == 1) {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Directed only: row sum of v.
     // Undirected graph throws IllegalStateException("outDegree is for directed graphs, use degree")
     public int outDegree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (!directed) {
+            throw new IllegalStateException("outDegree is for directed graphs, use degree");
+        }
+        checkVertex(v);
+        int count = 0;
+        for (int j = 1; j <= vertexCount; j++) {
+            if (matrix[v][j] == 1) {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Prints rows 1..n, values separated by one space, no row/column labels:
@@ -110,7 +142,20 @@ public final class AdjacencyMatrixGraph implements Graph {
     //   1 0 0 1
     // 0 vertices prints "(empty matrix)".
     public void display() {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (vertexCount == 0) {
+            System.out.println("(empty matrix)");
+            return;
+        }
+        for (int u = 1; u <= vertexCount; u++) {
+            StringBuilder row = new StringBuilder();
+            for (int v = 1; v <= vertexCount; v++) {
+                if (v > 1) {
+                    row.append(' ');
+                }
+                row.append(matrix[u][v]);
+            }
+            System.out.println(row);
+        }
     }
 
     // throws IllegalArgumentException("vertex out of range: " + v) if v is not in 1..vertexCount
