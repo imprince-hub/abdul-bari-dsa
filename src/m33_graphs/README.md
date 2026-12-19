@@ -1,6 +1,6 @@
 # 33. Graphs
 
-Package: `m33_graphs` · 12 lectures · 4 done
+Package: `m33_graphs` · 12 lectures · 6 done
 
 Put this line at the top of every file in this folder:
 
@@ -22,8 +22,8 @@ package m33_graphs;
 
 ## Graph Traversals
 
-- [ ] Breadth First Search
-- [ ] Breadth First Search Program
+- [x] Breadth First Search
+- [x] Breadth First Search Program
 - [ ] Depth First Search
 - [ ] Depth First Search Program
 
@@ -40,9 +40,9 @@ package m33_graphs;
 | `GraphBasics.java` | Introduction to Graphs and Graph Types (lectures 1 to 4), code complete. G = (V, E) as a plain edge list (matrix and adjacency list come in lectures 5 and 6). Self loops and parallel edges are allowed so a non-simple graph can be built. Written by Claude: constructor, `vertexCount()`, `edgeCount()`, `isDirected()`. Your code: `checkVertex` (`v < 1 || v > vertexCount`), `addEdge` (one `Edge` per call, even undirected), `degree` (two separate ifs, so a self loop counts 2; first `||` version counted it once), `inDegree` (`to == v`), `outDegree` (`from == v`; first version had the `to` check copied), `hasSelfLoop`, `isSimple` (`!hasParallelEdges() && !hasSelfLoop()`; first version had `!(A && B)`). Written by Claude on request: `hasParallelEdges` (every pair once, `sameWay || oppositeWay`; the course counts u->v and v->u as parallel in a digraph too, so direction never matters), `display` (header first, `(no edges)` with early return, edges on one line), `spanningTreeEdgeCount` (n - 1) and `spanningTreeUpperBound` (C(e, n - 1) in a loop with `Math.multiplyExact`; 0 when e < n - 1; checked against BigInteger for n up to 25, e up to 70, never a wrong number, 12 answers near `Long.MAX_VALUE` throw because the product overflows before the division). Tested: every expected output in the demo, self loops, `(1,2) (2,1)`, star graph, empty graph, vertices 0, 6, -3, `Integer.MAX_VALUE` |
 | `GraphBasicsDemo.java` | `main()` calls `demoUndirected()`, `demoDirected()`, `demoNotSimple()`, `demoErrors()` and `demoSpanningTree()`, with helpers `addEdges(graph, edges)` and `printError(label, action)`. Expected output is in the comments above each method, and the real output matches it. The demo bodies were written by Claude on request |
 | `Graph.java` | Lectures 5 to 8, written by Claude. Interface with `vertexCount()`, `isDirected()`, `neighbors(v)`, so `GraphSearch.bfs` runs on both representations |
-| `AdjacencyMatrixGraph.java` | Graph Representations (lectures 5 and 6), skeleton by Claude, bodies to write. `int[n + 1][n + 1]` matrix, row and column 0 unused, simple graphs only (self loop and duplicate edge throw). Written by Claude: constructor, `vertexCount()`, `isDirected()`, `edgeCount()`. Your code: `checkVertex`, `addEdge`, `hasEdge`, `neighbors` (row scan, increasing order), `degree`, `inDegree` (column sum), `outDegree` (row sum), `display` |
+| `AdjacencyMatrixGraph.java` | Graph Representations (lectures 5 and 6), in progress. `int[n + 1][n + 1]` matrix, row and column 0 unused, no self loop, no duplicate `u -> v` (a digraph may have both `u -> v` and `v -> u`). Written by Claude: constructor, `vertexCount()`, `isDirected()`, `edgeCount()`. Your code: `checkVertex` (`v < 1 || v > vertexCount`), `addEdge` (all checks before any change; sets `A[v][u]` too only when undirected, so one `A[u][v]` check catches `(2, 1)` after `(1, 2)`), `hasEdge`, `neighbors(u)` (two passes over row u: count, then fill with a separate index `k`; Claude renamed the parameter to `u` and the loop variable to `v` to match the lecture's BFS, and fixed the message to "out of range" on request). Still to write: `degree`, `inDegree` (column sum), `outDegree` (row sum), `display`. Tested: all 6 neighbour lists of the demo graph, directed `1->2, 3->1`, vertices 0 and 7, self loop, duplicate `(2, 1)` |
 | `AdjacencyListGraph.java` | Graph Representations (lectures 5 and 6), skeleton by Claude, bodies to write. `List<List<Integer>>`, index 0 unused, same rules and messages as the matrix. Written by Claude: constructor, `vertexCount()`, `isDirected()`, `edgeCount()`. Your code: `checkVertex`, `addEdge`, `hasEdge`, `neighbors` (insertion order), `degree`, `inDegree`, `outDegree`, `display`, `toCompactList` (layout in the comment above it) |
-| `GraphSearch.java` | Graph Traversals (lectures 7 and 8), skeleton by Claude, body to write. `static int[] bfs(Graph g, int start)`: the lecture's queue BFS, mark on enqueue, returns visit order of reachable vertices. DFS goes here later |
+| `GraphSearch.java` | Graph Traversals (lectures 7 and 8), BFS code complete. `static int[] bfs(Graph g, int start)`, written against the `Graph` interface so it runs on the matrix and the list. Your code: the lecture's queue BFS with `boolean[] visited` (length n + 1) and `Queue<Integer>` (`ArrayDeque`); a vertex is marked when it goes into the queue (so it is queued once) and put in `order` when it comes out (the lecture prints on the way in; FIFO makes both orders the same); returns `Arrays.copyOf(order, count)`, so only reachable vertices. Claude changed `Deque` to `Queue` and `poll()` to `remove()` on request. `null` graph throws `NullPointerException`, start outside 1..n throws `IllegalArgumentException`. Tested on the matrix: every matrix case in `BfsDemo`'s comments, one vertex, isolated vertex, directed, complete graph K300 (each vertex once), path of 5000 from the middle, 500 random graphs against a reference BFS (0 failures). DFS goes here later |
 | `GraphRepresentationDemo.java` | `main()` calls `demoMatrix()`, `demoList()`, `demoDirected()`, `demoErrors()` and `demoEmpty()`. Expected output is in the comments above each method; bodies to write |
 | `BfsDemo.java` | `main()` calls `demoBfsMatrix()`, `demoBfsEdgeOrder()`, `demoBfsDirected()`, `demoBfsNotConnected()`, `demoBfsErrors()`, `demoBfsLarge()` and `demoBfsRandomCheck()` (helper `roundFailures(random)`, `new Random(41)`). Expected output is in the comments above each method; bodies to write |
 

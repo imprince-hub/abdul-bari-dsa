@@ -62,7 +62,7 @@ public final class AdjacencyMatrixGraph implements Graph {
 
     // Cases: u or v out of range: checkVertex throws
     public boolean hasEdge(int u, int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        return matrix[u][v] == 1;
     }
 
     // Scan row u, v = 1..n, collect every v with A[u][v] == 1 (the lecture's BFS loop). Increasing order comes
