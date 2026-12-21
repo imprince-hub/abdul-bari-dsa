@@ -67,13 +67,21 @@ public final class AdjacencyListGraph implements Graph {
 
     // Search u's list for v. Cases: u or v out of range: checkVertex throws
     public boolean hasEdge(int u, int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        checkVertex(u);
+        checkVertex(v);
+        return adjacency.get(u).contains(v);
     }
 
     // Copy of u's list as an int[], in the order the edges were added.
     @Override
     public int[] neighbors(int u) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        checkVertex(u);
+        List<Integer> list = adjacency.get(u);
+        int[] result = new int[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            result[i] = list.get(i);
+        }
+        return result;
     }
 
     // Undirected only: size of v's list. Same IllegalStateException message as AdjacencyMatrixGraph.degree.
