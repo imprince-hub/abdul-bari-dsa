@@ -124,7 +124,18 @@ public final class AdjacencyListGraph implements Graph {
     //   5:
     // (a vertex with no neighbours prints "5:" with nothing after it). 0 vertices prints "(no vertices)".
     public void display() {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (vertexCount == 0) {
+            System.out.println("(no vertices)");
+            return;
+        }
+        for (int u = 1; u <= vertexCount; u++) {
+            StringBuilder row = new StringBuilder();
+            row.append(u).append(':');
+            for (int v : adjacency.get(u)) {
+                row.append(' ').append(v);
+            }
+            System.out.println(row);
+        }
     }
 
     // Lecture 5, compact list: the whole adjacency list packed into one int array.
