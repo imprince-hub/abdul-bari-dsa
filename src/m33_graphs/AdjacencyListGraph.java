@@ -86,18 +86,36 @@ public final class AdjacencyListGraph implements Graph {
 
     // Undirected only: size of v's list. Same IllegalStateException message as AdjacencyMatrixGraph.degree.
     public int degree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (directed) {
+            throw new IllegalStateException("degree is for undirected graphs, use inDegree/outDegree");
+        }
+        checkVertex(v);
+        return adjacency.get(v).size();
     }
 
     // Directed only: how many lists contain v (the list only stores out-edges, so this walks all of them).
     // Same IllegalStateException message as AdjacencyMatrixGraph.inDegree.
     public int inDegree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (!directed) {
+            throw new IllegalStateException("inDegree is for directed graphs, use degree");
+        }
+        checkVertex(v);
+        int count = 0;
+        for (List<Integer> list : adjacency) {
+            if (list.contains(v)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Directed only: size of v's list. Same IllegalStateException message as AdjacencyMatrixGraph.outDegree.
     public int outDegree(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (!directed) {
+            throw new IllegalStateException("outDegree is for directed graphs, use degree");
+        }
+        checkVertex(v);
+        return adjacency.get(v).size();
     }
 
     // Prints one line per vertex 1..n, like:
