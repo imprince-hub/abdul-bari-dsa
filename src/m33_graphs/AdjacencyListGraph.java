@@ -50,7 +50,19 @@ public final class AdjacencyListGraph implements Graph {
     //   u == v throws IllegalArgumentException("self loop not allowed: " + u)
     //   edge already there throws IllegalArgumentException("edge already exists: " + u + ", " + v)
     public void addEdge(int u, int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        checkVertex(u);
+        checkVertex(v);
+        if (u == v) {
+            throw new IllegalArgumentException("self loop not allowed: " + u);
+        }
+        if (adjacency.get(u).contains(v)) {
+            throw new IllegalArgumentException("edge already exists: " + u + ", " + v);
+        }
+        adjacency.get(u).add(v);
+        if (!directed) {
+            adjacency.get(v).add(u);
+        }
+        edgeCount++;
     }
 
     // Search u's list for v. Cases: u or v out of range: checkVertex throws
@@ -106,6 +118,8 @@ public final class AdjacencyListGraph implements Graph {
 
     // throws IllegalArgumentException("vertex out of range: " + v) if v is not in 1..vertexCount
     private void checkVertex(int v) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (v < 1 || v > vertexCount) {
+            throw new IllegalArgumentException("vertex out of range: " + v);
+        }
     }
 }
