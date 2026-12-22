@@ -148,9 +148,23 @@ public final class AdjacencyListGraph implements Graph {
     // Example, undirected, 3 vertices, edges (1,2) (1,3):  lists 1: 2 3, 2: 1, 3: 1
     //   index:   0  1  2  3  4  5  6  7  8
     //   value:   0  5  7  8  9  2  3  1  1
-    // Variables: int[] compact, int next (next free neighbour index, starts at n + 2), int v.
+    // Variables: int[] compact, int next (next free neighbour index, starts at n + 2), int u (the vertex),
+    //   int v (each neighbour of u), like display and neighbors.
     public int[] toCompactList() {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        int entries = 0;
+        for (List<Integer> list : adjacency) {
+            entries += list.size();
+        }
+        int[] compact = new int[vertexCount + entries + 2];
+        int next = vertexCount + 2;
+        for (int u = 1; u <= vertexCount; u++) {
+            compact[u] = next;
+            for (int v : adjacency.get(u)) {
+                compact[next++] = v;
+            }
+        }
+        compact[vertexCount + 1] = compact.length;
+        return compact;
     }
 
     // throws IllegalArgumentException("vertex out of range: " + v) if v is not in 1..vertexCount
