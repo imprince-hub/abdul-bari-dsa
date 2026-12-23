@@ -3,6 +3,8 @@
 My practice code for the NextLeap course **Data Structures & Algorithms in Java** by Abdul Bari.
 43 modules, 402 lectures. One package per module, in the same order as the course.
 
+I write the logic in each module myself. Claude made the class skeletons and demo files, plus some fixes I asked for.
+
 ## How to use
 
 1. Open this folder in IntelliJ (File > Open > `abdul-bari-dsa`).
