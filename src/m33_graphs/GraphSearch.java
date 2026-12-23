@@ -2,6 +2,7 @@ package m33_graphs;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.Deque;
 import java.util.Queue;
 
 // Lectures 7 and 8 (Breadth First Search / BFS Program). Written against the Graph interface,
@@ -95,13 +96,32 @@ public final class GraphSearch {
     //   (push/pop; java.util.Stack is old and synchronized, ArrayDeque is the modern stack),
     //   int u, int[] next = g.neighbors(u), int i (from next.length - 1 down to 0).
     public static int[] dfs(Graph g, int start) {
-        throw new UnsupportedOperationException("TODO: lecture 10");
+        checkStart(g, start);
+        boolean[] visited = new boolean[g.vertexCount() + 1];
+        int[] order = new int[g.vertexCount()];
+        Deque<Integer> stack = new ArrayDeque<>();
+        stack.push(start);
+        int count = 0;
+        while (!stack.isEmpty()) {
+            int u = stack.pop();
+            if (visited[u]) {
+                continue;
+            }
+            visited[u] = true;
+            order[count++] = u;
+            int[] next = g.neighbors(u);
+            for (int i = next.length - 1; i >= 0; i--) {
+                if (!visited[next[i]]) {
+                    stack.push(next[i]);
+                }
+            }
+        }
+        return Arrays.copyOf(order, count);
     }
 
     // The two checks bfs already does, in one place for bfs, dfs and dfsRecursive:
     //   g null throws NullPointerException("graph must not be null")
     //   start outside 1..g.vertexCount() throws IllegalArgumentException("vertex out of range: " + start)
-    // Once it is written, bfs can call it too and drop its own two ifs.
     private static void checkStart(Graph g, int start) {
         if (g == null) {
             throw new NullPointerException("graph must not be null");
