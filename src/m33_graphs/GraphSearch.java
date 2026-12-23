@@ -30,12 +30,7 @@ public final class GraphSearch {
     //   int[] order (length n), int count (how many are in order), int u, int v.
     //   Return Arrays.copyOf(order, count) at the end.
     public static int[] bfs(Graph g, int start) {
-        if (g == null) {
-            throw new NullPointerException("graph must not be null");
-        }
-        if (start < 1 || start > g.vertexCount()) {
-            throw new IllegalArgumentException("vertex out of range: " + start);
-        }
+        checkStart(g, start);
         Queue<Integer> queue = new ArrayDeque<>();
         boolean[] visited = new boolean[g.vertexCount() + 1];
         queue.add(start);
@@ -67,14 +62,25 @@ public final class GraphSearch {
     // Variables: boolean[] visited (length n + 1), int[] order (length n), int count from the helper.
     //   Return Arrays.copyOf(order, count).
     public static int[] dfsRecursive(Graph g, int start) {
-        throw new UnsupportedOperationException("TODO: lecture 10");
+        checkStart(g, start);
+        boolean[] visited = new boolean[g.vertexCount() + 1];
+        int[] order = new int[g.vertexCount()];
+        int count = dfsRecursive(g, start, visited, order, 0);
+        return Arrays.copyOf(order, count);
     }
 
     // Helper for dfsRecursive. Puts u in order[count], marks u, recurses on every unvisited neighbour v,
     // and returns the new count (how many vertices are in order now). Each recursive call gets the
     // current count and hands back the updated one: count = dfsRecursive(g, v, visited, order, count).
     private static int dfsRecursive(Graph g, int u, boolean[] visited, int[] order, int count) {
-        throw new UnsupportedOperationException("TODO: lecture 10");
+        visited[u] = true;
+        order[count++] = u;
+        for (int v : g.neighbors(u)) {
+            if (!visited[v]) {
+                count = dfsRecursive(g, v, visited, order, count);
+            }
+        }
+        return count;
     }
 
     // Lecture 9's DFS with an explicit stack instead of recursion. Gives exactly the same order as dfsRecursive.
@@ -97,6 +103,11 @@ public final class GraphSearch {
     //   start outside 1..g.vertexCount() throws IllegalArgumentException("vertex out of range: " + start)
     // Once it is written, bfs can call it too and drop its own two ifs.
     private static void checkStart(Graph g, int start) {
-        throw new UnsupportedOperationException("TODO: lecture 10");
+        if (g == null) {
+            throw new NullPointerException("graph must not be null");
+        }
+        if (start < 1 || start > g.vertexCount()) {
+            throw new IllegalArgumentException("vertex out of range: " + start);
+        }
     }
 }
