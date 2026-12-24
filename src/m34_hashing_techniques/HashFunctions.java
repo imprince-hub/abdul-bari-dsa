@@ -23,9 +23,14 @@ public final class HashFunctions {
     // 11 * 11 = 121, middle digit 2. If the square has an even number of digits, take the middle two:
     // 35 * 35 = 1225, middle two 22. A one-digit square is its own middle.
     // Careful: the square of a big int does not fit in an int.
-    // Variables: long square, String digits, int mid.
+    // Variables: long square, String digits, int mid, int start.
     public static int midSquare(int key, int size) {
-        throw new UnsupportedOperationException("TODO: lecture 3");
+        checkSize(size);
+        long square = (long) key * key;
+        String digits = String.valueOf(square);
+        int mid = digits.length() / 2;
+        int start = digits.length() % 2 == 0 ? mid - 1 : mid;
+        return Integer.parseInt(digits.substring(start, mid + 1)) % size;
     }
 
     // Cut the key into parts of two digits starting from the right, add the parts, then mod size.
@@ -33,7 +38,14 @@ public final class HashFunctions {
     // Careful: Math.abs(Integer.MIN_VALUE) is still negative as an int.
     // Variables: long rest, int sum.
     public static int folding(int key, int size) {
-        throw new UnsupportedOperationException("TODO: lecture 3");
+        checkSize(size);
+        long rest = Math.abs((long) key);
+        int sum = 0;
+        while (rest > 0) {
+            sum += (int) (rest % 100);
+            rest /= 100;
+        }
+        return sum % size;
     }
 
     // size < 1 throws IllegalArgumentException("size must be positive: " + size).

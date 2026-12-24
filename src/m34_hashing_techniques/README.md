@@ -1,6 +1,6 @@
 # 34. Hashing Techniques
 
-Package: `m34_hashing_techniques` · 7 lectures · 2 done
+Package: `m34_hashing_techniques` · 7 lectures · 3 done
 
 Put this line at the top of every file in this folder:
 
@@ -12,7 +12,7 @@ package m34_hashing_techniques;
 
 - [x] Introduction to Hashing Technique
 - [x] Hashing Technique
-- [ ] Hash Functions
+- [x] Hash Functions
 
 ## Collision Resolution Methods
 
@@ -29,7 +29,7 @@ package m34_hashing_techniques;
 | File | What it has |
 |------|-------------|
 | `DirectAddressTable.java` | Lectures 1 and 2, code complete. Ideal hashing, h(key) = key, on a `boolean[]`: `insert`, `contains`, `delete`, `checkKey` (0 is a valid key, `key >= present.length` is not). Tested: keys -1, 0, 20, 21, 22 with `maxKey` 20, `maxKey` 0, duplicate insert, delete twice |
-| `HashFunctions.java` | Lecture 3. `modulo`, `midSquare`, `folding` |
+| `HashFunctions.java` | Lecture 3, code complete. `modulo` (adds `size` only when the remainder is negative, so -10 mod 10 is 0), `midSquare` (middle digit, or middle two when the square has an even number of digits), `folding` (two-digit parts from the right). All three end with mod `size`, and cast to `long` before squaring or `Math.abs`. Tested against separate reference versions: `modulo` on 50050 pairs, `midSquare` on keys -5000 to 5000, `folding` on keys -20000 to 20000 and 50000 random keys, `Integer.MIN_VALUE`, size 0 and -1 (0 failures) |
 | `HashTable.java` | Lectures 4 to 6. Interface for the three tables of int keys: `insert`, `contains`, `delete`, `size`, `capacity`, `loadFactor`, `display` |
 | `Node.java` | Lecture 4. Node of a chain |
 | `ChainingHashTable.java` | Lecture 4. Array of sorted linked lists |

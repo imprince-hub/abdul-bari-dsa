@@ -65,13 +65,16 @@ public class HashFunctionsDemo {
     //   midSquare(-35, 100) = 22
     //   midSquare(123456789, 100) = 7
     //   midSquare(-2147483648, 100) = 8
+    //   midSquare(13, 5) = 1
     // then an empty line
-    // Squares: 0, 9, 16, 121, 1225, 1225, 15241578750190521, 4611686018427387904.
+    // Squares: 0, 9, 16, 121, 1225, 1225, 15241578750190521, 4611686018427387904, 169.
+    // The last line has a small size, so it also checks the final mod: middle digit 6, 6 mod 5 = 1.
     private static void demoMidSquare() {
         int[] keys = {0, 3, 4, 11, 35, -35, 123456789, Integer.MIN_VALUE};
         for (int key : keys) {
             System.out.println("midSquare(" + key + ", 100) = " + HashFunctions.midSquare(key, 100));
         }
+        System.out.println("midSquare(13, 5) = " + HashFunctions.midSquare(13, 5));
         System.out.println();
     }
 
