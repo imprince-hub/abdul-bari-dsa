@@ -29,7 +29,25 @@ public class ChainingHashTable implements HashTable {
     // Variables: int index, Node previous, Node current, Node node.
     @Override
     public boolean insert(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 4");
+        int index = HashFunctions.modulo(key, capacity());
+        Node current = table[index];
+        Node previous = null;
+        while (current != null && current.key < key) {
+            previous = current;
+            current = current.next;
+        }
+        if (current != null && current.key == key) {
+            return false;
+        }
+        Node node = new Node(key);
+        node.next = current;
+        if (previous == null) {
+            table[index] = node;
+        } else {
+            previous.next = node;
+        }
+        size++;
+        return true;
     }
 
     // Walk only the chain of key's index. Stop early at the first bigger key.
