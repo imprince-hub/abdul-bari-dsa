@@ -53,14 +53,35 @@ public class ChainingHashTable implements HashTable {
     // Walk only the chain of key's index. Stop early at the first bigger key.
     @Override
     public boolean contains(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 4");
+        int index = HashFunctions.modulo(key, capacity());
+        Node current = table[index];
+        while (current != null && current.key < key) {
+            current = current.next;
+        }
+        return current != null && current.key == key;
     }
 
     // Same two cases as insert: the node is the head of the chain, or it is after some node.
     // Variables: int index, Node previous, Node current.
     @Override
     public boolean delete(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 4");
+        int index = HashFunctions.modulo(key, capacity());
+        Node current = table[index];
+        Node previous = null;
+        while (current != null && current.key < key) {
+            previous = current;
+            current = current.next;
+        }
+        if (current == null || current.key != key) {
+            return false;
+        }
+        if (previous == null) {
+            table[index] = current.next;
+        } else {
+            previous.next = current.next;
+        }
+        size--;
+        return true;
     }
 
     // One line per slot: "2: 12 -> 22 -> 42", an empty slot is "0: -".

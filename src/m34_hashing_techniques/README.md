@@ -1,6 +1,6 @@
 # 34. Hashing Techniques
 
-Package: `m34_hashing_techniques` · 7 lectures · 3 done
+Package: `m34_hashing_techniques` · 7 lectures · 4 done
 
 Put this line at the top of every file in this folder:
 
@@ -16,7 +16,7 @@ package m34_hashing_techniques;
 
 ## Collision Resolution Methods
 
-- [ ] Chaining
+- [x] Chaining
 - [ ] Linear Probing
 - [ ] Quadratic Probing
 
@@ -32,7 +32,7 @@ package m34_hashing_techniques;
 | `HashFunctions.java` | Lecture 3, code complete. `modulo` (adds `size` only when the remainder is negative, so -10 mod 10 is 0), `midSquare` (middle digit, or middle two when the square has an even number of digits), `folding` (two-digit parts from the right). All three end with mod `size`, and cast to `long` before squaring or `Math.abs`. Tested against separate reference versions: `modulo` on 50050 pairs, `midSquare` on keys -5000 to 5000, `folding` on keys -20000 to 20000 and 50000 random keys, `Integer.MIN_VALUE`, size 0 and -1 (0 failures) |
 | `HashTable.java` | Lectures 4 to 6. Interface for the three tables of int keys: `insert`, `contains`, `delete`, `size`, `capacity`, `loadFactor`, `display` |
 | `Node.java` | Lecture 4. Node of a chain |
-| `ChainingHashTable.java` | Lecture 4. Array of sorted linked lists |
+| `ChainingHashTable.java` | Lecture 4, code complete. Array of sorted linked lists. `insert`, `contains` and `delete` share one loop (stop at the first key that is not smaller); `insert` and `delete` change `table[index]` when `previous` is null, else `previous.next`. Tested: every expected output in `ChainingDemo`, delete of head, middle, last and missing key, empty table, capacity 1, `Integer.MIN_VALUE` and `MAX_VALUE`, 1000 random insert/delete rounds against a `HashSet` (0 failures) |
 | `LinearProbingHashTable.java` | Lecture 5. Next free slot, delete rehashes the keys after the hole |
 | `QuadraticProbingHashTable.java` | Lecture 6. Step i * i, delete marks the slot as deleted |
 | `Entry.java` | Lecture 7. Key-value pair in a chain |
