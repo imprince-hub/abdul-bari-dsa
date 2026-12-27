@@ -1,6 +1,6 @@
 # 34. Hashing Techniques
 
-Package: `m34_hashing_techniques` · 7 lectures · 4 done
+Package: `m34_hashing_techniques` · 7 lectures · 5 done
 
 Put this line at the top of every file in this folder:
 
@@ -17,7 +17,7 @@ package m34_hashing_techniques;
 ## Collision Resolution Methods
 
 - [x] Chaining
-- [ ] Linear Probing
+- [x] Linear Probing
 - [ ] Quadratic Probing
 
 ## Advanced Hashing Concepts
@@ -33,7 +33,7 @@ package m34_hashing_techniques;
 | `HashTable.java` | Lectures 4 to 6. Interface for the three tables of int keys: `insert`, `contains`, `delete`, `size`, `capacity`, `loadFactor`, `display` |
 | `Node.java` | Lecture 4. Node of a chain |
 | `ChainingHashTable.java` | Lecture 4, code complete. Array of sorted linked lists. `insert`, `contains` and `delete` share one loop (stop at the first key that is not smaller); `insert` and `delete` change `table[index]` when `previous` is null, else `previous.next`. Tested: every expected output in `ChainingDemo`, delete of head, middle, last and missing key, empty table, capacity 1, `Integer.MIN_VALUE` and `MAX_VALUE`, 1000 random insert/delete rounds against a `HashSet` (0 failures) |
-| `LinearProbingHashTable.java` | Lecture 5. Next free slot, delete rehashes the keys after the hole |
+| `LinearProbingHashTable.java` | Lecture 5, code complete. Next free slot, `(home + i) % capacity`, empty slot is `null`. `indexOf` (null check before `==`, because `Integer` is unboxed), `insert`, `contains`, `delete` (empties the slot, then takes out and inserts again every key up to the next empty slot). Tested: expected output of the lecture 5 part of `ProbingDemo`, delete of each key of the 9-key table, wrap around the end, full table, capacity 1, `Integer.MIN_VALUE` and `MAX_VALUE`, 1000 random insert/delete rounds against a `HashSet` (0 failures) |
 | `QuadraticProbingHashTable.java` | Lecture 6. Step i * i, delete marks the slot as deleted |
 | `Entry.java` | Lecture 7. Key-value pair in a chain |
 | `ChainedHashMap.java` | Lecture 7. Generic map with chaining, doubles its capacity when the loading factor goes over 0.75 |

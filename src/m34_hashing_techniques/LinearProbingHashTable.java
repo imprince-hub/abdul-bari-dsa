@@ -31,13 +31,25 @@ public class LinearProbingHashTable implements HashTable {
     // Variables: int home, int i, int index.
     @Override
     public boolean insert(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        int home = HashFunctions.modulo(key, capacity());
+        for (int i = 0; i < keys.length; i++) {
+            int index = (home + i) % keys.length;
+            if (keys[index] == null) {
+                keys[index] = key;
+                size++;
+                return true;
+            }
+            if (keys[index] == key) {
+                return false;
+            }
+        }
+        throw new IllegalStateException("table is full");
     }
 
     // Use indexOf.
     @Override
     public boolean contains(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        return indexOf(key) != -1;
     }
 
     // Just emptying the slot is wrong: a search for a key further on would stop at the hole.
@@ -47,7 +59,21 @@ public class LinearProbingHashTable implements HashTable {
     // Variables: int index, int next, int moved.
     @Override
     public boolean delete(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        int index = indexOf(key);
+        if (index == -1) {
+            return false;
+        }
+        keys[index] = null;
+        size--;
+        int next = (index + 1) % keys.length;
+        while (keys[next] != null) {
+            int moved = keys[next];
+            keys[next] = null;
+            size--;
+            insert(moved);
+            next = (next + 1) % keys.length;
+        }
+        return true;
     }
 
     // One line, "_" is an empty slot: [30, _, 23].
@@ -66,6 +92,16 @@ public class LinearProbingHashTable implements HashTable {
     // Slot of key, or -1. Stop at the first empty slot. In a full table there is no empty slot,
     // so also stop after capacity probes.
     private int indexOf(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        int home = HashFunctions.modulo(key, capacity());
+        for (int i = 0; i < keys.length; i++) {
+            int index = (home + i) % keys.length;
+            if (keys[index] == null) {
+                return -1;
+            }
+            if (keys[index] == key) {
+                return index;
+            }
+        }
+        return -1;
     }
 }
