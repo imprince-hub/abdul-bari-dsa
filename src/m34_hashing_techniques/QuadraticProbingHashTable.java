@@ -40,19 +40,39 @@ public class QuadraticProbingHashTable implements HashTable {
     // Variables: int home, int i, int index.
     @Override
     public boolean insert(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (indexOf(key) != -1) {
+            return false;
+        }
+        int home = HashFunctions.modulo(key, capacity());
+        for (int i = 0; i < keys.length; i++) {
+            int index = probe(home, i);
+            if (keys[index] == null) {
+                keys[index] = key;
+                deleted[index] = false;
+                size++;
+                return true;
+            }
+        }
+        throw new IllegalStateException("no free slot for key: " + key);
     }
 
     // Use indexOf.
     @Override
     public boolean contains(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        return indexOf(key) != -1;
     }
 
     // Lazy delete: empty the slot and mark it deleted. Nothing else moves.
     @Override
     public boolean delete(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        int index = indexOf(key);
+        if (index == -1) {
+            return false;
+        }
+        keys[index] = null;
+        deleted[index] = true;
+        size--;
+        return true;
     }
 
     // One line, "_" is a never used slot, "x" is a deleted slot: [30, _, x].
@@ -74,12 +94,22 @@ public class QuadraticProbingHashTable implements HashTable {
 
     // Slot of key, or -1. Stop at a never used slot, go past a deleted one, give up after capacity probes.
     private int indexOf(int key) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        int home = HashFunctions.modulo(key, capacity());
+        for (int i = 0; i < keys.length; i++) {
+            int index = probe(home, i);
+            if (keys[index] == null && !deleted[index]) {
+                return -1;
+            }
+            if (keys[index] != null && keys[index].equals(key)) {
+                return index;
+            }
+        }
+        return -1;
     }
 
     // Slot number i of the probe sequence: (home + i * i) mod capacity.
     // Careful: i * i does not fit in an int when i > 46340.
     private int probe(int home, int i) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        return (int) ((home + (long) i * i) % capacity());
     }
 }
