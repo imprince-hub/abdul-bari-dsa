@@ -1,6 +1,6 @@
 # 34. Hashing Techniques
 
-Package: `m34_hashing_techniques` · 7 lectures · 6 done
+Package: `m34_hashing_techniques` · 7 lectures · 7 done
 
 Put this line at the top of every file in this folder:
 
@@ -22,7 +22,7 @@ package m34_hashing_techniques;
 
 ## Advanced Hashing Concepts
 
-- [ ] Map Or Dictionaries
+- [x] Map Or Dictionaries
 
 ## Code in this folder
 
@@ -36,7 +36,7 @@ package m34_hashing_techniques;
 | `LinearProbingHashTable.java` | Lecture 5, code complete. Next free slot, `(home + i) % capacity`, empty slot is `null`. `indexOf` (null check before `==`, because `Integer` is unboxed), `insert`, `contains`, `delete` (empties the slot, then takes out and inserts again every key up to the next empty slot). Tested: expected output of the lecture 5 part of `ProbingDemo`, delete of each key of the 9-key table, wrap around the end, full table, capacity 1, `Integer.MIN_VALUE` and `MAX_VALUE`, 1000 random insert/delete rounds against a `HashSet` (0 failures) |
 | `QuadraticProbingHashTable.java` | Lecture 6, code complete. `probe` is `(home + i * i) % capacity`, computed in `long` and cast to `int` after the mod. `indexOf` stops at a never used slot and goes past a deleted one, `insert` checks for a duplicate first and may reuse a deleted slot, `delete` sets the slot to `null` and marks it deleted. Tested: every expected output in `ProbingDemo`, search past a deleted slot, no free slot in a table that is not full, capacity 1, `probe` with `i` up to 2000000000, 1000 random rounds against a slot by slot model (0 failures) |
 | `Entry.java` | Lecture 7. Key-value pair in a chain |
-| `ChainedHashMap.java` | Lecture 7. Generic map with chaining, doubles its capacity when the loading factor goes over 0.75 |
+| `ChainedHashMap.java` | Lecture 7, code complete. Generic map with chaining, doubles its capacity when the loading factor goes over 0.75. `findEntry` (used by `get`, `getOrDefault`, `containsKey`, `put`) compares with `equals`, `put` adds a new entry at the head of its chain, `rehash` saves `next` first and then moves the same entries to their index in the new table, `remove` unlinks and returns the value. Missing key throws `NoSuchElementException`, null key or value `NullPointerException`. Tested: every expected output in `HashMapDemo`, `"Aa"` and `"BB"` (same hashCode), 200000 String keys, 1000 random put/remove rounds against `java.util.HashMap` (0 failures) |
 | `HashFunctionsDemo.java` | `main()` for lectures 1 to 3. Expected output is in the comments above each method, in all four demos |
 | `ChainingDemo.java` | `main()` for lecture 4 |
 | `ProbingDemo.java` | `main()` for lectures 5 and 6 |
