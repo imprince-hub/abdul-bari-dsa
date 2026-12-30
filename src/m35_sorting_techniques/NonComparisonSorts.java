@@ -1,5 +1,7 @@
 package m35_sorting_techniques;
 
+import java.util.Arrays;
+
 // Lectures 5 to 7. These sorts never compare two keys with each other: a key, or a digit of it, is used as an index.
 // All three sort the caller's array itself, in ascending order. An array with no key stays as it is.
 // A negative key throws IllegalArgumentException (see maxKey), and the array is not changed then.
@@ -16,7 +18,20 @@ public final class NonComparisonSorts {
     // Use maxKey and checkLimit. Time O(n + max), extra memory O(max).
     // Variables: int max, int[] count, int i (place in keys), int key.
     public static void countSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (keys.length == 0) return;
+        int max = maxKey(keys);
+        checkLimit(max);
+        int[] count = new int[max + 1];
+        for (int j : keys) {
+            count[j]++;
+        }
+        int key = 0;
+        for (int i = 0; i < count.length; i++) {
+            while (count[i] != 0) {
+                keys[key++] = i;
+                count[i]--;
+            }
+        }
     }
 
     // Lecture 6 (Bin Sort, also called bucket sort). Same idea, but the keys themselves go into bins 0..max:
@@ -42,11 +57,22 @@ public final class NonComparisonSorts {
     // Negative key: throw IllegalArgumentException("key must not be negative: " + key).
     // Variables: int max.
     private static int maxKey(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        int max = keys[0];
+        for (int i = 0; i < keys.length; i++) {
+            if (keys[i] < 0) {
+                throw new IllegalArgumentException("key must not be negative: " + keys[i]);
+            }
+            if (keys[i] > max) {
+                max = keys[i];
+            }
+        }
+        return max;
     }
 
     // max > MAX_KEY throws IllegalArgumentException("key too large: " + max).
     private static void checkLimit(int max) {
-        throw new UnsupportedOperationException("TODO: lecture 5");
+        if (max > MAX_KEY) {
+            throw new IllegalArgumentException("key too large: " + max);
+        }
     }
 }
