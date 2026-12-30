@@ -42,7 +42,17 @@ public final class ComparisonSorts {
     //   i = 4: [2, 3, 4, 5, 6, 8]
     // Use SortUtils.swap. Variables: int i, int j, int minIndex.
     public static void selectionSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 3");
+        for (int i = 0; i < keys.length - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < keys.length; j++) {
+                if (keys[j] < keys[minIndex]) {
+                    minIndex = j;
+                }
+            }
+            if (minIndex != i) {
+                SortUtils.swap(keys, i, minIndex);
+            }
+        }
     }
 
     // Lecture 4 (Insertion Sort). keys[0..i-1] is already sorted. Take keys[i] out, shift the bigger keys one
