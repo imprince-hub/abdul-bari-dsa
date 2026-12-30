@@ -1,6 +1,6 @@
 # 35. Sorting Techniques
 
-Package: `m35_sorting_techniques` · 7 lectures
+Package: `m35_sorting_techniques` · 7 lectures · 1 done
 
 Put this line at the top of every file in this folder:
 
@@ -10,7 +10,7 @@ package m35_sorting_techniques;
 
 ## Basic Sorting Algorithms
 
-- [ ] Sorting Techniques
+- [x] Sorting Techniques
 - [ ] Bubble Sort
 - [ ] Selection Sort
 - [ ] Insertion Sort
@@ -20,5 +20,17 @@ package m35_sorting_techniques;
 - [ ] Count Sort
 - [ ] Bin Sort
 - [ ] Radix Sort
+
+## Code in this folder
+
+| File | What it has |
+|------|-------------|
+| `SortUtils.java` | Lecture 1, code complete. `isSorted` (compares only neighbours, n - 1 comparisons, O(n)), `swap` (with `temp`). Tested: empty, one key, duplicates, negatives, `Integer.MIN_VALUE` and `MAX_VALUE`, `swap` with i == j, 5000 random arrays (0 failures) |
+| `ComparisonSorts.java` | Lectures 2 to 4. `bubbleSort` (stops after a pass with no swap), `selectionSort`, `insertionSort` |
+| `NonComparisonSorts.java` | Lectures 5 to 7. `countSort`, `binSort` (keys 0 to 1000000), `radixSort` (any key that is not negative) |
+| `Node.java` | Lecture 6. Node of the linked list in a bin |
+| `Bins.java` | Lectures 6 and 7. Numbered bins, each one a queue: `isEmpty`, `insert`, `delete`, `collect` |
+| `ComparisonSortsDemo.java` | `main()` for lectures 1 to 4. Expected output is in the comments above each method, in both demos |
+| `NonComparisonSortsDemo.java` | `main()` for lectures 5 to 7 |
 
 [Back to all modules](../../README.md)
