@@ -48,9 +48,11 @@ public class ComparisonSortsDemo {
     // Expected: "bubble sort", the lines of showSamples, then
     //   random check: 2000 arrays, failures = 0
     //   200000 sorted keys in under 1 second = true
+    //   200000 nearly sorted keys in under 1 second = true
     //   200000 equal keys in under 1 second = true
     // then an empty line
-    // Sorted keys slow: the swapped flag is missing. Equal keys slow: equal neighbours are being swapped.
+    // Sorted keys slow: the swapped flag is missing. Nearly sorted keys slow: a pass with no swap does not stop
+    // the sort when an earlier pass had one. Equal keys slow: equal neighbours are being swapped.
     private static void demoBubbleSort() {
         System.out.println("bubble sort");
         showSamples(ComparisonSorts::bubbleSort);
@@ -75,6 +77,7 @@ public class ComparisonSortsDemo {
     // Expected: "insertion sort", the lines of showSamples, then
     //   random check: 2000 arrays, failures = 0
     //   200000 sorted keys in under 1 second = true
+    //   200000 nearly sorted keys in under 1 second = true
     //   200000 equal keys in under 1 second = true
     // then an empty line
     // Equal keys slow: a key is going past an equal key, so the sort is not stable.
@@ -124,14 +127,18 @@ public class ComparisonSortsDemo {
         System.out.println("random check: 2000 arrays, failures = " + failures);
     }
 
-    // An adaptive sort needs only n - 1 comparisons here, a few milliseconds.
+    // An adaptive sort needs about n comparisons here (2n for the nearly sorted keys), a few milliseconds.
+    // Nearly sorted: only the first two keys are in the wrong order, [1, 0, 2, 3, 4, ...].
     // With n(n-1)/2 = about 20,000,000,000 comparisons it takes many seconds.
     private static void showAdaptive(Consumer<int[]> sort) {
         int[] sorted = new int[200_000];
         for (int i = 0; i < sorted.length; i++) {
             sorted[i] = i;
         }
+        int[] nearlySorted = sorted.clone();
+        SortUtils.swap(nearlySorted, 0, 1);
         System.out.println("200000 sorted keys in under 1 second = " + isFast(sort, sorted));
+        System.out.println("200000 nearly sorted keys in under 1 second = " + isFast(sort, nearlySorted));
         System.out.println("200000 equal keys in under 1 second = " + isFast(sort, new int[200_000]));
     }
 

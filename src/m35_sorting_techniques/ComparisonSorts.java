@@ -15,9 +15,21 @@ public final class ComparisonSorts {
     //   pass 4: [2, 3, 5, 7, 8]
     // Make it adaptive: a pass with no swap means the keys are sorted, so stop there.
     // Keep it stable: equal neighbours are not in the wrong order.
-    // Use SortUtils.swap. Variables: int pass, int j, boolean swapped.
+    // Use SortUtils.swap. Variables: int passes, int i, int j, boolean swapped.
     public static void bubbleSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 2");
+        int passes = keys.length - 1;
+        for (int i = 0; i < passes; i++) {
+            boolean swapped = false;
+            for (int j = 0; j < passes - i; j++) {
+                if (keys[j] > keys[j + 1]) {
+                    SortUtils.swap(keys, j, j + 1);
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
     }
 
     // Lecture 3 (Selection Sort). In pass i find the smallest key of keys[i..n-1] and swap it into index i.

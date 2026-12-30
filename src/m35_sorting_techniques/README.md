@@ -1,6 +1,6 @@
 # 35. Sorting Techniques
 
-Package: `m35_sorting_techniques` · 7 lectures · 1 done
+Package: `m35_sorting_techniques` · 7 lectures · 2 done
 
 Put this line at the top of every file in this folder:
 
@@ -11,7 +11,7 @@ package m35_sorting_techniques;
 ## Basic Sorting Algorithms
 
 - [x] Sorting Techniques
-- [ ] Bubble Sort
+- [x] Bubble Sort
 - [ ] Selection Sort
 - [ ] Insertion Sort
 
@@ -26,7 +26,7 @@ package m35_sorting_techniques;
 | File | What it has |
 |------|-------------|
 | `SortUtils.java` | Lecture 1, code complete. `isSorted` (compares only neighbours, n - 1 comparisons, O(n)), `swap` (with `temp`). Tested: empty, one key, duplicates, negatives, `Integer.MIN_VALUE` and `MAX_VALUE`, `swap` with i == j, 5000 random arrays (0 failures) |
-| `ComparisonSorts.java` | Lectures 2 to 4. `bubbleSort` (stops after a pass with no swap), `selectionSort`, `insertionSort` |
+| `ComparisonSorts.java` | Lectures 2 to 4. `bubbleSort` code complete: compares neighbours, `swapped` starts as false in each pass, so it stops after a pass with no swap (adaptive), and `>` keeps it stable. At most n(n - 1)/2 comparisons, n - 1 on sorted keys. Tested: every expected output in `ComparisonSortsDemo`, 7000 random arrays (0 failures), 20000 reverse sorted keys, 200000 sorted, nearly sorted and equal keys. Still to write: `selectionSort`, `insertionSort` |
 | `NonComparisonSorts.java` | Lectures 5 to 7. `countSort`, `binSort` (keys 0 to 1000000), `radixSort` (any key that is not negative) |
 | `Node.java` | Lecture 6. Node of the linked list in a bin |
 | `Bins.java` | Lectures 6 and 7. Numbered bins, each one a queue: `isEmpty`, `insert`, `delete`, `collect` |
