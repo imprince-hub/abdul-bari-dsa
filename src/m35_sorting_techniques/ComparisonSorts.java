@@ -65,6 +65,14 @@ public final class ComparisonSorts {
     // It is adaptive without a flag. Keep it stable: a key must not go past an equal key.
     // Variables: int i, int j, int key.
     public static void insertionSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 4");
+        for (int i = 1; i < keys.length; i++) {
+            int key = keys[i];
+            int j = i - 1;
+            while (j >= 0 && keys[j] > key) {
+                keys[j + 1] = keys[j];
+                j--;
+            }
+            keys[j + 1] = key;
+        }
     }
 }

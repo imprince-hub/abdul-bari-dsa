@@ -1,6 +1,6 @@
 # 35. Sorting Techniques
 
-Package: `m35_sorting_techniques` · 7 lectures · 3 done
+Package: `m35_sorting_techniques` · 7 lectures · 4 done
 
 Put this line at the top of every file in this folder:
 
@@ -13,7 +13,7 @@ package m35_sorting_techniques;
 - [x] Sorting Techniques
 - [x] Bubble Sort
 - [x] Selection Sort
-- [ ] Insertion Sort
+- [x] Insertion Sort
 
 ## Non-Comparison Based Sorting
 
@@ -26,7 +26,7 @@ package m35_sorting_techniques;
 | File | What it has |
 |------|-------------|
 | `SortUtils.java` | Lecture 1, code complete. `isSorted` (compares only neighbours, n - 1 comparisons, O(n)), `swap` (with `temp`). Tested: empty, one key, duplicates, negatives, `Integer.MIN_VALUE` and `MAX_VALUE`, `swap` with i == j, 5000 random arrays (0 failures) |
-| `ComparisonSorts.java` | Lectures 2 to 4. `bubbleSort` code complete: compares neighbours, `swapped` starts as false in each pass, so it stops after a pass with no swap (adaptive), and `>` keeps it stable. At most n(n - 1)/2 comparisons, n - 1 on sorted keys. Tested: every expected output in `ComparisonSortsDemo`, 7000 random arrays (0 failures), 20000 reverse sorted keys, 200000 sorted, nearly sorted and equal keys. `selectionSort` code complete: finds the index of the smallest key of the rest, then at most one swap per pass, so at most n - 1 swaps. Always n(n - 1)/2 comparisons (not adaptive), and not stable. Tested: every expected output in the demo, 7000 random arrays (0 failures), 20000 reverse sorted keys. Still to write: `insertionSort` |
+| `ComparisonSorts.java` | Lectures 2 to 4. `bubbleSort` code complete: compares neighbours, `swapped` starts as false in each pass, so it stops after a pass with no swap (adaptive), and `>` keeps it stable. At most n(n - 1)/2 comparisons, n - 1 on sorted keys. Tested: every expected output in `ComparisonSortsDemo`, 7000 random arrays (0 failures), 20000 reverse sorted keys, 200000 sorted, nearly sorted and equal keys. `selectionSort` code complete: finds the index of the smallest key of the rest, then at most one swap per pass, so at most n - 1 swaps. Always n(n - 1)/2 comparisons (not adaptive), and not stable. Tested: every expected output in the demo, 7000 random arrays (0 failures), 20000 reverse sorted keys. `insertionSort` code complete: takes `keys[i]` out into `key`, shifts the bigger keys one place to the right, puts `key` into the hole. Adaptive without a flag (n - 1 comparisons on sorted keys), and `>` keeps it stable. Tested: every expected output in the demo, 7000 random arrays (0 failures), 20000 reverse sorted keys, 200000 sorted, nearly sorted and equal keys |
 | `NonComparisonSorts.java` | Lectures 5 to 7. `countSort`, `binSort` (keys 0 to 1000000), `radixSort` (any key that is not negative) |
 | `Node.java` | Lecture 6. Node of the linked list in a bin |
 | `Bins.java` | Lectures 6 and 7. Numbered bins, each one a queue: `isEmpty`, `insert`, `delete`, `collect` |
