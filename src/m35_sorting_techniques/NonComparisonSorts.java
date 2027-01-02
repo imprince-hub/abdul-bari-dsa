@@ -57,9 +57,27 @@ public final class NonComparisonSorts {
     //   place 10:  [235, 36, 237, 146, 348, 48, 152, 259, 62, 163]
     //   place 100: [36, 48, 62, 146, 152, 163, 235, 237, 259, 348]
     // Careful: for a max with 10 digits, place goes past the int range after the last pass.
+    // Stops early if the keys are already sorted after a pass.
     // Use maxKey and one Bins object for all passes. Variables: int max, Bins bins, long place, int digit.
     public static void radixSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 7");
+        if (keys.length == 0) {
+            return;
+        }
+        int max = maxKey(keys);
+        Bins bins = new Bins(10);
+        long place = 1;
+        while (max > 0) {
+            for (int i : keys) {
+                int digit = (int) (i / place) % 10;
+                bins.insert(digit, i);
+            }
+            bins.collect(keys);
+            if (SortUtils.isSorted(keys)) {
+                break;
+            }
+            max /= 10;
+            place *= 10;
+        }
     }
 
     // Biggest key. The callers return early for an empty array, so there is at least one key here.
