@@ -1,7 +1,5 @@
 package m35_sorting_techniques;
 
-import java.util.Arrays;
-
 // Lectures 5 to 7. These sorts never compare two keys with each other: a key, or a digit of it, is used as an index.
 // All three sort the caller's array itself, in ascending order. An array with no key stays as it is.
 // A negative key throws IllegalArgumentException (see maxKey), and the array is not changed then.
@@ -18,18 +16,20 @@ public final class NonComparisonSorts {
     // Use maxKey and checkLimit. Time O(n + max), extra memory O(max).
     // Variables: int max, int[] count, int i (place in keys), int key.
     public static void countSort(int[] keys) {
-        if (keys.length == 0) return;
+        if (keys.length == 0) {
+            return;
+        }
         int max = maxKey(keys);
         checkLimit(max);
         int[] count = new int[max + 1];
         for (int j : keys) {
             count[j]++;
         }
-        int key = 0;
-        for (int i = 0; i < count.length; i++) {
-            while (count[i] != 0) {
-                keys[key++] = i;
-                count[i]--;
+        int i = 0;
+        for (int key = 0; key < count.length; key++) {
+            while (count[key] != 0) {
+                keys[i++] = key;
+                count[key]--;
             }
         }
     }
@@ -38,7 +38,16 @@ public final class NonComparisonSorts {
     // key 6 goes into bin 6. Then collect the bins.
     // Use maxKey, checkLimit and Bins. Variables: int max, Bins bins.
     public static void binSort(int[] keys) {
-        throw new UnsupportedOperationException("TODO: lecture 6");
+        if (keys.length == 0) {
+            return;
+        }
+        int max = maxKey(keys);
+        checkLimit(max);
+        Bins bins = new Bins(max + 1);
+        for (int i : keys) {
+            bins.insert(i, i);
+        }
+        bins.collect(keys);
     }
 
     // Lecture 7 (Radix Sort). Only 10 bins, one for each digit. One pass per digit of the biggest key: first by
